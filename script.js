@@ -1,9 +1,4 @@
 
-// ======================================
-// TASKO - Professional Productivity App
-// ======================================
-
-// DOM ELEMENTS
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
 const categoryInput = document.getElementById("categoryInput");
@@ -25,14 +20,11 @@ const dashboardView = document.getElementById("dashboardView");
 const calendarView = document.getElementById("calendarView");
 const analyticsView = document.getElementById("analyticsView");
 
-// STATE
 let tasks = [];
 let currentFilter = "all";
 
 let calendarDate = new Date();
 let selectedDate = getDateString(new Date());
-
-// LOAD SAVED TASKS
 try {
     tasks = JSON.parse(localStorage.getItem("taskoTasks")) || [];
 
@@ -40,8 +32,6 @@ try {
 } catch (error) {
     tasks = [];
 }
-
-// DATE HELPERS
 function getDateString(date) {
     return [
         date.getFullYear(),
@@ -62,25 +52,21 @@ document.getElementById("currentDate").textContent =
 
 dateInput.min = todayString;
 
-// SAVE TASKS
 function saveTasks() {
     localStorage.setItem("taskoTasks", JSON.stringify(tasks));
 }
 
-// OPEN FORM
 addTaskButton.addEventListener("click", () => {
     resetForm();
     taskForm.classList.add("show");
     taskInput.focus();
 });
 
-// CLOSE FORM
 cancelButton.addEventListener("click", () => {
     resetForm();
     taskForm.classList.remove("show");
 });
 
-// RESET FORM
 function resetForm() {
     taskForm.reset();
     editTaskId.value = "";
@@ -94,7 +80,6 @@ function resetForm() {
         "Save Task";
 }
 
-// ADD OR UPDATE TASK
 taskForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -141,7 +126,6 @@ taskForm.addEventListener("submit", (event) => {
     renderAnalytics();
 });
 
-// FORMAT DATE
 function formatDate(date) {
     if (!date) return "No deadline";
 
@@ -160,14 +144,12 @@ function formatDate(date) {
     });
 }
 
-// OVERDUE CHECK
 function isOverdue(task) {
     return task.date &&
         task.date < todayString &&
         !task.completed;
 }
 
-// UPDATE STATISTICS
 function updateStatistics() {
     const total = tasks.length;
 
@@ -192,7 +174,6 @@ function updateStatistics() {
         percentage + "%";
 }
 
-// FILTER TASKS
 function getFilteredTasks() {
     let filtered = [...tasks];
 
@@ -237,8 +218,6 @@ function getFilteredTasks() {
             task => (task.priority || "Medium") === priorityFilter.value
         );
     }
-
-        // SORT TASKS
     const sortType = sortFilter.value;
 
     if (sortType === "newest") {
@@ -277,7 +256,6 @@ function getFilteredTasks() {
     return filtered;
 }
 
-// DISPLAY TASKS
 function renderTasks() {
     taskList.replaceChildren();
 
@@ -306,7 +284,6 @@ function renderTasks() {
         if (task.completed) taskItem.classList.add("done");
         if (isOverdue(task)) taskItem.classList.add("overdue");
 
-        // CHECKBOX
         const checkbox = document.createElement("input");
 
         checkbox.type = "checkbox";
@@ -318,7 +295,6 @@ function renderTasks() {
             toggleTask(task.id);
         });
 
-        // TASK INFORMATION
         const taskInfo = document.createElement("div");
         taskInfo.className = "task-info";
 
@@ -333,13 +309,11 @@ function renderTasks() {
 
         taskInfo.append(taskTitle, taskDate);
 
-        // CATEGORY
         const category = document.createElement("span");
 
         category.className = "category";
         category.textContent = task.category || "Personal";
 
-        // PRIORITY
         const priority = document.createElement("span");
 
         priority.className = "priority " +
@@ -348,7 +322,6 @@ function renderTasks() {
         priority.textContent =
             (task.priority || "Medium") + " Priority";
 
-        // EDIT BUTTON
         const editButton = document.createElement("button");
 
         editButton.className = "edit-button";
@@ -358,7 +331,6 @@ function renderTasks() {
             editTask(task.id);
         });
 
-        // DELETE BUTTON
         const deleteButton = document.createElement("button");
 
         deleteButton.className = "delete-button";
@@ -383,7 +355,6 @@ function renderTasks() {
     updateStatistics();
 }
 
-// EDIT TASK
 function editTask(id) {
     const task = tasks.find(item => item.id === id);
 
@@ -430,7 +401,6 @@ function toggleTask(id) {
     renderAnalytics();
 }
 
-// DELETE TASK
 function deleteTask(id) {
     const confirmDelete = confirm(
         "Are you sure you want to delete this task?"
@@ -447,12 +417,11 @@ function deleteTask(id) {
     renderAnalytics();
 }
 
-// SEARCH AND FILTER EVENTS
 searchInput.addEventListener("input", renderTasks);
 categoryFilter.addEventListener("change", renderTasks);
 priorityFilter.addEventListener("change", renderTasks);
 sortFilter.addEventListener("change", renderTasks);
-// SIDEBAR NAVIGATION
+
 document.querySelectorAll(".nav-item").forEach(button => {
     button.addEventListener("click", () => {
 
@@ -493,10 +462,6 @@ document.querySelectorAll(".nav-item").forEach(button => {
     });
 });
 
-// ======================================
-// CALENDAR SYSTEM
-// ======================================
-
 function renderCalendar() {
     const calendarGrid = document.getElementById("calendarGrid");
 
@@ -525,7 +490,6 @@ function renderCalendar() {
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-    // EMPTY DAYS
     for (let i = 0; i < firstDay; i++) {
         const empty = document.createElement("div");
 
@@ -534,7 +498,6 @@ function renderCalendar() {
         calendarGrid.appendChild(empty);
     }
 
-    // MONTH DAYS
     for (let day = 1; day <= daysInMonth; day++) {
         const date = getDateString(
             new Date(year, month, day)
@@ -579,7 +542,6 @@ function renderCalendar() {
     renderCalendarTasks();
 }
 
-// CALENDAR MONTH BUTTONS
 document.getElementById("prevMonth").addEventListener("click", () => {
     calendarDate.setMonth(calendarDate.getMonth() - 1);
     renderCalendar();
@@ -590,7 +552,6 @@ document.getElementById("nextMonth").addEventListener("click", () => {
     renderCalendar();
 });
 
-// SHOW SELECTED DATE TASKS
 function renderCalendarTasks() {
     const calendarTaskList =
         document.getElementById("calendarTaskList");
@@ -634,10 +595,6 @@ function renderCalendarTasks() {
     });
 }
 
-// ======================================
-// PRODUCTIVITY ANALYTICS
-// ======================================
-
 function renderAnalytics() {
     const total = tasks.length;
 
@@ -667,9 +624,6 @@ function renderAnalytics() {
     renderBreakdown("priorityAnalytics", "priority");
     renderWeeklyAnalytics();
     renderDailySummary();
-    // ======================================
-// TASKO - CSV DATA EXPORT
-// ======================================
 
 const exportTasksButton = document.getElementById("exportTasksButton");
 
@@ -724,13 +678,9 @@ exportTasksButton.addEventListener("click", () => {
 
     alert("Your TASKO tasks have been exported successfully!");
 });
-// ======================================
-// TASKO - BROWSER REMINDERS
-// ======================================
 
 const reminderToggle = document.getElementById("reminderToggle");
 
-// Enable browser notifications
 reminderToggle.addEventListener("click", async () => {
 
     if (!("Notification" in window)) {
@@ -752,7 +702,6 @@ reminderToggle.addEventListener("click", async () => {
     }
 });
 
-// Check pending tasks
 function checkTaskReminders() {
 
     if (!("Notification" in window) ||
@@ -785,17 +734,14 @@ function checkTaskReminders() {
     });
 }
 
-// Check reminders when the page opens
 if ("Notification" in window &&
     Notification.permission === "granted") {
     checkTaskReminders();
 }
 
-// Check reminders every minute
 setInterval(checkTaskReminders, 60000);
 }
 
-// CATEGORY AND PRIORITY BREAKDOWN
 function renderBreakdown(elementId, property) {
     const container = document.getElementById(elementId);
 
@@ -837,7 +783,6 @@ function renderBreakdown(elementId, property) {
     });
 }
 
-// INITIAL DISPLAY
 renderTasks();
 renderCalendar();
 renderAnalytics();
@@ -861,7 +806,6 @@ function applyTheme() {
     );
 }
 
-// Toggle theme
 themeToggle.addEventListener("click", () => {
     currentTheme =
         currentTheme === "light" ? "dark" : "light";
@@ -871,12 +815,7 @@ themeToggle.addEventListener("click", () => {
     applyTheme();
 });
 
-// Set theme on page load
 applyTheme();
-
-// ======================================
-// WEEKLY PRODUCTIVITY TRACKER
-// ======================================
 
 function renderWeeklyAnalytics() {
     const container = document.getElementById("weeklyAnalytics");
@@ -921,30 +860,22 @@ function renderWeeklyAnalytics() {
         container.appendChild(row);
     }
 }
-// ======================================
-// TASKO - DAILY PRODUCTIVITY SUMMARY
-// ======================================
-
 function renderDailySummary() {
 
     const today = getDateString(new Date());
 
-    // Tasks completed today
     const completedToday = tasks.filter(task =>
         task.completed && task.completedAt === today
     ).length;
 
-    // Tasks due today and still pending
     const pendingToday = tasks.filter(task =>
         !task.completed && task.date === today
     ).length;
 
-    // All overdue pending tasks
     const overdueToday = tasks.filter(task =>
         isOverdue(task)
     ).length;
 
-    // Calculate daily completion rate
     const totalToday =
         completedToday + pendingToday + overdueToday;
 

@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#263c32">
+    <title>TASKO — Your Daily Planner</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">✓ <span>TASKO.</span></div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <button class="nav-item active" data-filter="all">▦ All Tasks</button>
+            <button class="nav-item" data-filter="today">◷ Today</button>
+            <button class="nav-item" data-filter="pending">○ Pending</button>
+            <button class="nav-item" data-filter="completed">✓ Completed</button>
+        </nav>
+
+        <p class="menu-label extra-menu">WORKSPACE</p>
+
+        <nav>
+            <button class="nav-item" data-view="calendar">▦ Calendar</button>
+            <button class="nav-item" data-view="analytics">▤ Analytics</button>
+        </nav>
+
+        <div class="quote-card">
+            <span>🌱</span>
+            <h3>Small steps every day.</h3>
+            <p>Big things take time. Keep growing!</p>
+        </div>
+
+        <p class="copyright">TASKO © 2026</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="date-label" id="currentDate"></p>
+                <h1>My Workspace 🌿</h1>
+                <p class="subtitle">Organize your day, one task at a time.</p>
+            </div>
+            <div class="topbar-actions">
+    <button class="reminder-toggle" id="reminderToggle" type="button">
+        🔔 Enable Reminders
+    </button>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        🌙
+    </button>
+
+    <div class="profile">T</div>
+</div>
+        </header>
+
+        <div id="dashboardView">
+
+            <section class="welcome-card">
+                <div>
+                    <p class="welcome-small">YOUR PERSONAL PRODUCTIVITY SPACE</p>
+                    <h2>Make today<br>something beautiful.</h2>
+                    <p>Stay focused. Stay consistent. Keep growing.</p>
+                </div>
+                <div class="plant">🌿</div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">▦</div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green-icon">✓</div>
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange-icon">◷</div>
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+            </section>
+
+            <section class="progress-card">
+                <div class="progress-heading">
+                    <div>
+                        <h3>Daily Progress</h3>
+                        <p>You're doing great. Keep it up!</p>
+                    </div>
+                    <h2 id="progressPercent">0%</h2>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </section>
+
+            <section class="tasks-section">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="taskHeading">My Tasks</h2>
+                        <p>Manage your daily activities.</p>
+                    </div>
+
+                    <button class="add-button" id="addTaskButton">+ Add Task</button>
+                </div>
+
+                <div class="search-container">
+                    <input type="search" id="searchInput" placeholder="Search your tasks...">
+                </div>
+
+                <div class="advanced-filters">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                        <option value="Work">Work</option>
+                    </select>
+                
+                
+<select id="sortFilter">
+    <option value="newest">Newest First</option>
+    <option value="oldest">Oldest First</option>
+    <option value="date">Due Date</option>
+    <option value="priority">Priority: High to Low</option>
+</select>
+
+                    <select id="priorityFilter">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>   
+                                <div class="export-section">
+    <button type="button" id="exportTasksButton" class="export-button">
+        ↓ Export Tasks
+    </button>
+                </div>
+
+                <form class="task-form" id="taskForm">
+                    <h3 id="formTitle">Add New Task</h3>
+
+                    <input type="hidden" id="editTaskId">
+
+                    <input type="text" id="taskInput"
+                        placeholder="What do you need to do?"
+                        maxlength="100" required>
+
+                    <select id="categoryInput">
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                        <option value="Work">Work</option>
+                    </select>
+
+                    <select id="priorityInput">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <input type="date" id="dateInput">
+
+                    <button type="submit" id="saveTaskButton">Save Task</button>
+
+                    <button type="button" class="cancel-button" id="cancelButton">Cancel</button>
+                </form>
+
+                <div class="task-list" id="taskList"></div>
+
+                <div class="empty-state" id="emptyState">
+                    <div>🌱</div>
+                    <h3>No tasks here yet!</h3>
+                    <p>Add a task and make your day productive.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- CALENDAR VIEW -->
+        <section id="calendarView" class="extra-view" hidden>
+            <div class="section-heading">
+                <div>
+                    <h2>My Calendar 📅</h2>
+                    <p>Plan your month, one day at a time.</p>
+                </div>
+            </div>
+
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <button id="prevMonth">←</button>
+                    <h2 id="calendarMonth"></h2>
+                    <button id="nextMonth">→</button>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+
+            <div class="calendar-tasks">
+                <h3 id="selectedDateHeading">Select a date</h3>
+                <div id="calendarTaskList"></div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS VIEW -->
+        <section id="analyticsView" class="extra-view" hidden>
+            <div class="section-heading">
+                <div>
+                    <h2>Productivity Analytics 📊</h2>
+                    <p>Understand your productivity.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Completion Rate</p>
+                    <h2 id="analyticsRate">0%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed Tasks</p>
+                    <h2 id="analyticsCompleted">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending Tasks</p>
+                    <h2 id="analyticsPending">0</h2>
+                </div>
+            </div>
+
+            <div class="progress-card">
+                <h3>Task Completion Overview</h3>
+                <p class="subtitle">Completed tasks compared to all tasks.</p>
+                <div class="progress-track analytics-track">
+                    <div class="progress-fill" id="analyticsProgress"></div>
+                </div>
+            </div>
+
+            <div class="progress-card">
+                <h3>Category Breakdown</h3>
+                <div id="categoryAnalytics"></div>
+            </div>
+
+            <div class="progress-card">
+                <h3>Priority Breakdown</h3>
+                <div id="priorityAnalytics"></div>
+            </div>
+
+     <!-- DAILY PRODUCTIVITY SUMMARY -->
+
+<div class="progress-card daily-summary-card">
+    <h3>Today's Productivity ☀️</h3>
+    <p class="subtitle">Your daily progress at a glance.</p>
+
+    <div class="daily-summary-grid">
+        <div class="summary-item">
+            <span>✓</span>
+            <h2 id="todayCompleted">0</h2>
+            <p>Completed</p>
+        </div>
+
+        <div class="summary-item">
+            <span>◷</span>
+            <h2 id="todayPending">0</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="summary-item">
+            <span>!</span>
+            <h2 id="todayOverdue">0</h2>
+            <p>Overdue</p>
+        </div>
+
+        <div class="summary-item">
+            <span>↗</span>
+            <h2 id="todayRate">0%</h2>
+            <p>Completion Rate</p>
+        </div>
+    </div>
+</div>       
+
+<div class="progress-card weekly-card">
+    <h3>Weekly Productivity</h3>
+    <p class="subtitle">Your completed tasks over the last 7 days.</p>
+
+    <div id="weeklyAnalytics" class="weekly-analytics">
+        <!-- Weekly chart will appear here -->
+    </div>
+</div>
+
+        </section>
+
+        <footer>Made with care <span>♥</span> by TASKO</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
